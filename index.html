@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smart Agriculture CoE</title> 
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Roboto:wght@300;400&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* Global Styles */
+      :root {
+        --primary-color: #007bff;
+        --secondary-color: #28a745;
+        --accent-color: #5a2c82;
+        --text-color: #333;
+        --light-bg: #f9f9f9;
+        --white: #ffffff;
+        --font-heading: 'Poppins', sans-serif;
+        --font-body: 'Roboto', sans-serif;
+        --spacing-unit: 1rem;
+        --max-width: 1200px;
+      }
+      
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      
+      body {
+        margin: 0;
+        font-family: var(--font-body);
+        scroll-behavior: smooth;
+        color: var(--text-color);
+        background-color: var(--white);
+        line-height: 1.6;
+      }
+
+      /* Typography */
+      h1, h2, h3, h4, h5, h6 {
+        font-family: var(--font-heading);
+        font-weight: 700;
+        margin-bottom: 1rem;
+      }
+      
+      p, li {
+        font-size: 1rem;
+        margin-bottom: 1rem;
+      }
+      
+      a {
+        text-decoration: none;
+        color: inherit;
+      }
+      
+      /* Layout */
+      .container {
+        width: 100%;
+        max-width: var(--max-width);
+        margin: 0 auto;
+        padding: 0 var(--spacing-unit);
+      }
+      
+      section {
+        padding: 4rem 1rem;
+        min-height: auto;
+      }
+      
+      /* Navigation */
+      nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+        color: var(--white);
+        padding: 0.75rem 0;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        z-index: 1000;
+      }
+
+      nav .container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      nav .logo {
+        font-size: 1.5rem;
+        font-weight: 600;
+        font-family: var(--font-heading);
+        color: var(--white);
+      }
+
+      nav .menu-icon {
+        display: none;
+        font-size: 1.8rem;
+        cursor: pointer;
+        color: var(--white);
+      }
+
+      nav ul {
+        list-style: none;
+        display: flex;
+        gap: 1rem;
+        margin: 0;
+        padding: 0;
+      }
+
+      nav ul li {
+        margin: 0;
+      }
+
+      nav ul li a {
+        font-family: var(--font-heading);
+        font-size: 0.9rem;
+        font-weight: 500;
+        color: var(--white);
+        padding: 0.5rem 0.75rem;
+        border-radius: 5px;
+        transition: all 0.3s ease;
+      }
+
+      nav ul li a:hover {
+        background: rgba(255, 255, 255, 0.2);
+      }
+
+      /* Responsive Navigation */
+      @media (max-width: 992px) {
+        nav ul {
+          gap: 0.5rem;
+        }
+      }
+      
+      @media (max-width: 768px) {
+        nav .menu-icon {
+          display: block;
+        }
+
+        nav ul {
+          display: none;
+          flex-direction: column;
+          gap: 0.5rem;
+          position: absolute;
+          top: 100%;
+          left: 0;
+          right: 0;
+          background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+          padding: 1rem;
+          box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+          border-radius: 0;
+          width: 100%;
+        }
+
+        nav ul.show {
+          display: flex;
+        }
+
+        nav ul li {
+          width: 100%;
+        }
+        
+        nav ul li a {
+          display: block;
+          padding: 0.75rem;
+          font-size: 1rem;
+        }
+      }
+
+      /* Home Section */
+      .home {
+        background: url("image.jpg") no-repeat center center/cover;
+        color: var(--white);
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+        padding: 8rem 1rem;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .home h1 {
+        font-size: 2.5rem;
+        color: red;
+        margin-bottom: 1rem;
+      }
+
+      .home h2 {
+        font-size: 1.8rem;
+        color: darkblue;
+      }
+      
+      /* Section Styles */
+      .section-title {
+        font-size: 2.5rem;
+        text-align: center;
+        margin-bottom: 2rem;
+        color: var(--accent-color);
+        text-transform: uppercase;
+      }
+      
+      .section-content {
+        max-width: 900px;
+        margin: 0 auto;
+      }
+      
+      .section-bg {
+        background-color: var(--light-bg);
+      }
+      
+      /* Two Column Layout */
+      .two-column {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 2rem;
+        align-items: center;
+      }
+      
+      .two-column > * {
+        flex: 1 1 45%;
+        min-width: 300px;
+      }
+      
+      /* Images */
+      .responsive-img {
+        max-width: 100%;
+        height: auto;
+        border-radius: 10px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        display: block;
+        margin: 0 auto;
+      }
+      
+      /* Tables */
+      table {
+        width: 100%;
+        max-width: 800px;
+        margin: 0 auto;
+        border-collapse: collapse;
+        font-family: var(--font-body);
+        font-size: 1rem;
+      }
+      
+      th, td {
+        padding: 0.75rem;
+        border: 1px solid #ddd;
+        text-align: left;
+      }
+      
+      th {
+        background-color: var(--primary-color);
+        color: var(--white);
+        text-align: center;
+      }
+      
+      tr:nth-child(even) {
+        background-color: #f1f1f1;
+      }
+      
+      /* Lists */
+      ul.custom-list {
+        list-style: none;
+        padding: 0;
+        max-width: 800px;
+        margin: 0 auto;
+      }
+      
+      ul.custom-list li {
+        margin-bottom: 1rem;
+        position: relative;
+        padding-left: 2rem;
+      }
+      
+      ul.custom-list li:before {
+        content: "➤";
+        color: red;
+        font-weight: bold;
+        position: absolute;
+        left: 0;
+      }
+      
+      /* Footer */
+      footer {
+        text-align: center;
+        padding: 2rem;
+        background: #f8f9fa;
+        border-top: 1px solid #ddd;
+        color: var(--text-color);
+      }
+
+      /* Animations */
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Utility Classes */
+      .text-center {
+        text-align: center;
+      }
+      
+      .mb-2 {
+        margin-bottom: 2rem;
+      }
+      
+      .mt-2 {
+        margin-top: 2rem;
+      }
+      
+      .py-4 {
+        padding-top: 4rem;
+        padding-bottom: 4rem;
+      }
+      
+      /* Responsive Typography */
+      @media (max-width: 768px) {
+        .section-title {
+          font-size: 2rem;
+        }
+        
+        .home h1 {
+          font-size: 2rem;
+        }
+        
+        .home h2 {
+          font-size: 1.5rem;
+        }
+        
+        p, li {
+          font-size: 0.9rem;
+        }
+      }
+      
+      @media (max-width: 576px) {
+        .section-title {
+          font-size: 1.75rem;
+        }
+        
+        .home h1 {
+          font-size: 1.75rem;
+        }
+        
+        .home h2 {
+          font-size: 1.25rem;
+        }
+        
+        table {
+          font-size: 0.85rem;
+        }
+        
+        th, td {
+          padding: 0.5rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navigation Bar -->
+    <nav>
+      <div class="container">
+        <div class="menu-icon">☰</div>
+        <ul id="nav-list">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#preamble">Preamble</a></li>
+          <li><a href="#advisory-committee">Advisory Committee</a></li>
+          <li><a href="#vision">Vision</a></li>
+          <li><a href="#mission">Mission</a></li>
+          <li><a href="#objectives">Objectives</a></li>
+          <li><a href="#project">Project</a></li>
+          <li><a href="#patents">Patents</a></li>
+          <li><a href="#funding">Funding</a></li>
+          <li><a href="#training">Training</a></li>
+          <li><a href="#core-team">Core Team</a></li>
+          <li><a href="#contact-us">Contact</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- Home Section -->
+    <section id="home" class="home">
+      <h1>Department of Electronics and Communication Engineering</h1>
+      <h2><strong>Center of Excellence in Smart Agriculture</strong></h2>
+    </section>
+
+    <!-- Preamble Section -->
+    <section id="preamble" class="section-bg">
+      <div class="container">
+        <h1 class="section-title">Preamble</h1>
+        <div class="section-content">
+          <p>The Department of Electronics and Communication Engineering was established in the year 1988. The department has made rapid strides in academic progress since inception with highly motivated students and well-qualified faculty members. The B. Tech ECE program was accredited by NBA. The research scholars in the department actively work in diverse emerging areas of Electronics & Communication Engineering. The department is equipped with the state-of-the-art technology labs and has always been proactive in organizing a variety of events that includes national and international conferences, workshops, FDPs and seminars. The department receives funds from government bodies for the conduction of seminars, STTPs and the like. A Funded Project on Antenna Design sanctioned by CABS-DRDO is in progress.</p>
+          <p>Department students hone their knowledge and technical expertise through successful participation in NPTEL courses. Through the spur motivation by the faculty members, students have participated and played a part in copious international competitions, forums, and stages. The department holds a substantial number of publications in international journals and conferences with an appreciable H-index. The faculty members have authored books in various disciplines and also filed many patents. A Center of Excellence is a strategic asset for an institution, enhancing its capabilities, fostering innovation and ensuring that it remains competitive in its field. In view of this, the department establishes Centre of Excellence in Smart Agriculture.</p>
+          <p>The Center of Excellence in Smart Agriculture focuses on integrating Artificial Intelligence, Machine Learning and Deep Learning with agricultural practices to enhance productivity, sustainability, and resilience in the agricultural sector. These CoEs support technology-led innovation in the region by providing infrastructure and support services for prototyping, developing, testing, and marketing to incubating startups. It aims to foster technological innovation, startup incubation, and industry collaboration in Agritech. They are instrumental in transforming India's agricultural landscape by promoting innovation, fostering collaboration, and empowering farmers with advanced technologies.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Advisory Committee Section -->
+    <section id="advisory-committee" class="section-bg">
+      <div class="container">
+        <h1 class="section-title">Advisory Committee Members</h1>
+        <table>
+          <thead>
+            <tr>
+              <th>S.NO</th>
+              <th>Name of Member</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="text-align: center;">1</td>
+              <td>Dr. U. Jayalatsumi<br />HoD / ECE</td>
+            </tr>
+            <tr>
+              <td style="text-align: center;">2</td>
+              <td>Dr. K. Sujatha<br />Professor / ECE</td>
+            </tr>
+            <tr>
+              <td style="text-align: center;">3</td>
+              <td>Dr. N. Ananda Raja<br />Professor & Head, Training Division<br />Directorate of Extension Education, TNAU, Coimbatore</td>
+            </tr>
+            <tr>
+              <td style="text-align: center;">4</td>
+              <td>Dr. T. Senthilkumar<br />Principal Scientist, ICAR-Central Institute of Agricultural Engineering, Coimbatore</td>
+            </tr>
+            <tr>
+              <td style="text-align: center;">5</td>
+              <td>BalaKumar K<br />Founder<br />DataCorp Engineering & Business Solutions</td>
+            </tr>
+            <tr>
+              <td style="text-align: center;">6</td>
+              <td>Mohan Rishikesh<br />CEO & Founder, Vayuratha<br /></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Vision Section -->
+    <section id="vision">
+      <div class="container">
+        <div class="two-column">
+          <div>
+            <h1 class="section-title">Vision</h1>
+            <p>To be the global leader in developing and deploying smart agricultural solutions that enhance productivity, sustainability, and resilience.</p>
+          </div>
+          <div>
+            <img src="vision.jpg" alt="Vision Image" class="responsive-img">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mission Section -->
+    <section id="mission" class="section-bg">
+      <div class="container">
+        <h1 class="section-title">Mission</h1>
+        <div class="section-content">
+          <ul class="custom-list">
+            <li><strong>To transform agricultural practices through data-driven insights</strong>, innovative tools, and robust communication systems.</li>
+            <li><strong>To develop smart agriculture technologies through robust communication systems</strong> by ensuring reliable data transmission between sensors, drones, and automated machinery.</li>
+            <li><strong>To foster partnerships and collaborations</strong> with institutes of eminence in agriculture and develop new technologies for agricultural challenges.</li>
+            <li>To advance the field of smart agriculture by promoting <strong>interdisciplinary research in path-breaking technologies</strong> and engaging with stakeholders to promise sustainable and efficient agricultural practices.</li>
+          </ul>
+        </div>
+        <div class="text-center mt-2">
+          <img src="mission.jpg" alt="Mission Image" class="responsive-img" style="max-width: 80%;">
+        </div>
+      </div>
+    </section>
+
+    <!-- Objectives Section -->
+    <section id="objectives">
+      <div class="container">
+        <div class="two-column">
+          <div>
+            <img src="Objectives.jpg" alt="Objectives Image" class="responsive-img">
+          </div>
+          <div>
+            <h1 class="section-title">Objectives</h1>
+            <p>1. Design and develop sensors for monitoring soil moisture, temperature, and nutrient levels.</p>
+            <p>2. Implement smart irrigation systems based on real-time data from soil sensors.</p>
+            <p>3. Utilize renewable energy for powering agricultural equipment and sensors.</p>
+            <p>4. Develop cloud-based farm management tools for monitoring, scheduling, and decision-making.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Project Section -->
+    <section id="project" class="section-bg">
+      <div class="container">
+        <h1 class="section-title">Projects (2023-2024)</h1>
+        <div class="section-content">
+          <p>1. An intelligent identification system for rice leaf diseases using Transfer Learning based on CNN</p>
+          <p>2. Virtual fencing using yolo Framework in agriculture Field</p>
+          <p>3. IoT based smart agriculture monitoring system</p>
+          <p>4. IoT based smart surveillance monitoring and controlling system</p>
+          <p>5. Analysis and Design of Real-time Micro-environment Parameter Monitoring System based on Internet of Things</p>
+          <p>6. Air Quality Monitoring System</p>
+          
+          <h2 class="section-title mt-2">Projects (2024-2025)</h2>
+          <p>1. An effective prediction of air pollution by using machine learning models</p>
+          <p>2. Solar based automatic irrigation robot for farm monitoring</p>
+          <p>3. Aerial Robotics: A Versatile Autonomous Drone for Delivery, Surveillance, and Environmental Monitoring</p>
+          <p>4. Smart Agriculture Robot for Detecting Environmental Conditions</p>
+          <p>5. Design and Implementation of IOT Based Environment Monitoring System</p>
+          <p>6. Smart Intelligent heterogeneous wireless sensor networks in precision Agriculture.</p>
+          <p>7. Smart pest guardian : IoT and AI- Driven insect detection</p>
+        </div>
+        <div class="text-center mt-2">
+          <img src="PROJECT.png" alt="Project Image" class="responsive-img mb-2" style="max-width: 80%;">
+          <img src="1.jpg" alt="Project Image" class="responsive-img mb-2" style="max-width: 80%;">
+          <img src="2.jpg" alt="Project Image" class="responsive-img mb-2" style="max-width: 80%;">
+          <img src="3.jpg" alt="Project Image" class="responsive-img mb-2" style="max-width: 80%;">
+          <img src="4.jpg" alt="Project Image" class="responsive-img mb-2" style="max-width: 80%;">
+          <img src="5.jpg" alt="Project Image" class="responsive-img mb-2" style="max-width: 80%;">
+          <img src="6.jpg" alt="Project Image" class="responsive-img" style="max-width: 80%;">
+        </div>
+      </div>
+    </section>
+
+    <!-- Patents Section -->
+    <section id="patents">
+      <div class="container">
+        <h1 class="section-title">Patents</h1>
+        <div class="section-content text-center">
+          <h2>SMART ENVIRONMENTAL MONITORING SYSTEM WITH INTEGRATED RADIATION DETECTION</h2>
+          <h3 class="mt-2">Creators</h3>
+          <ol style="display: inline-block; text-align: left;">
+            <li>T.SOMASEKHAR REDDY</li>
+            <li>S.ARUN KUMAR</li>
+            <li>U.VENU</li>
+            <li>DR.G.KAVITHA</li>
+            <li>MR.B.RAMESH</li>
+            <li>DR.U. JAYALATSUMI</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- Funding Section -->
+    <section id="funding" class="section-bg">
+      <div class="container">
+        <div class="two-column">
+          <div>
+            <h1 class="section-title">FUNDING</h1>
+            <p>Dr.B.Swapna and Dr.U.Jayalatsumi received a Research seed grant of Rs 80,000 from ACS Advanced Medical Research Institute for the project "Design and development of smart Agro device for measurement of soil nutrients level" during the year 2024-25</p>
+          </div>
+          <div>
+            <img src="Funding.jpg" alt="Funding Image" class="responsive-img">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Training Section -->
+    <section id="training">
+      <div class="container">
+        <div class="two-column">
+          <div>
+            <h1 class="section-title">Training</h1>
+            <p>Hands on Training workshop on "Soil Testing and Fertilizer Recommendation meter" was organized during 25.04.25 to 26.04.25. The session was handled Mr.S.Vinay kumar, Orlab Instruments Pvt Ltd, Hyderabad.</p>
+          </div>
+          <div>
+            <img src="Training.jpg" alt="Training Image" class="responsive-img">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Team Section -->
+    <section id="core-team" class="section-bg">
+      <div class="container">
+        <h1 class="section-title">Core Team Members</h1>
+        <table>
+          <thead>
+            <tr>
+              <th>Faculty Name</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Dr. G. Nalinashini, Prof/ECE</td></tr>
+            <tr><td>Dr. T. Vimala, Prof/ECE</td></tr>
+            <tr><td>Dr. Chunchu Rambabu, Prof/ECE</td></tr>
+            <tr><td>Dr. B. Swapna, Assoc Prof/ECE</td></tr>
+            <tr><td>Dr. S.Anandhi Assoc Prof/ECE</td></tr>
+            <tr><td>Mr. B. Ramesh, AP/ECE</td></tr>
+            <tr><td>Dr. G. Kavitha, AP/ECE</td></tr>
+            <tr><td>Mr. K. Amuthanantham, AP/ECE</td></tr>
+            <tr><td>Dr. S.Elakkiya, AP/ECE</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Contact Us Section -->
+    <section id="contact-us" style="background: linear-gradient(to right, var(--primary-color), var(--secondary-color)); color: var(--white);">
+      <div class="container">
+        <h1 class="section-title">Contact</h1>
+        <div style="background: rgba(255, 255, 255, 0.1); padding: 2rem; border-radius: 10px; max-width: 600px; margin: 0 auto;">
+          <p style="margin: 1rem 0;">
+            <span style="font-size: 1.5rem; margin-right: 1rem;">📞</span>
+            <strong>Dr. G Nalinashini</strong>
+          </p>
+          <p style="margin: 1rem 0;">
+            <span style="font-size: 1.5rem; margin-right: 1rem;">📱</span>
+            +91 877 840 9303
+          </p>
+          <p style="margin: 1rem 0;">
+            <span style="font-size: 1.5rem; margin-right: 1rem;">📧</span>
+            <a href="mailto:nalinashini.ece@drmgrdu.ac.in" style="color: var(--white); text-decoration: underline;">
+              nalinashini.ece@drmgrdu.ac.in
+            </a>
+          </p>
+          <p style="margin: 1rem 0;">
+            <span style="font-size: 1.5rem; margin-right: 1rem;">💬</span>
+            WhatsApp: +91 877 840 9303
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p>&copy; 2024 Smart Agriculture CoE. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const menuIcon = document.querySelector(".menu-icon");
+        const navList = document.querySelector("#nav-list");
+
+        menuIcon.addEventListener("click", () => {
+          navList.classList.toggle("show");
+        });
+        
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('#nav-list a').forEach(link => {
+          link.addEventListener('click', () => {
+            if (window.innerWidth <= 768) {
+              navList.classList.remove('show');
+            }
+          });
+        });
+      });
+      
+      // Smooth scrolling for anchor links
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+          e.preventDefault();
+          
+          const targetId = this.getAttribute('href');
+          const targetElement = document.querySelector(targetId);
+          
+          if (targetElement) {
+            window.scrollTo({
+              top: targetElement.offsetTop - 70, // Adjust for fixed header
+              behavior: 'smooth'
+            });
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
